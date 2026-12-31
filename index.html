@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>致 J</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            font-family: "Yuanti SC", "YouYuan", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            overflow: hidden;
+            color: #dcdcdc;
+        }
+
+        /* 首屏 */
+        #cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+            background: #1a1a1a;
+        }
+
+        #cover h1 {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        #start-btn {
+            padding: 12px 40px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        #start-btn:active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 内容区 */
+        #content {
+            display: none;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 40px 25px 120px 25px;
+            z-index: 10;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .paragraph {
+            font-size: 1.05rem;
+            line-height: 2.2;
+            text-indent: 2em;
+            margin-bottom: 30px;
+            min-height: 1.5em;
+            color: #e0e0e0;
+            letter-spacing: 1px;
+            white-space: pre-wrap;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        /* 打字机光标 */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #888;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .end-text {
+            text-align: right;
+            margin-top: 50px;
+            font-style: italic;
+            color: #888;
+            font-size: 0.9rem;
+            text-indent: 0;
+        }
+
+        /* 粉碎锁定页 */
+        #locked-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            color: #777;
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            line-height: 2;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 粉碎锁定页 -->
+    <div id="locked-screen">
+        <p>这封信已被粉碎<br>仅可查看一次</p>
+    </div>
+
+    <!-- 首屏 -->
+    <div id="cover">
+        <h1>一些话(想好再打开)</h1>
+        <button id="start-btn">亲启</button>
+    </div>
+
+    <!-- 正文区 -->
+    <div id="content">
+        <div id="text-container"></div>
+    </div>
+
+    <script>
+        // 信件完整文本
+        const letterText = [
+            "To:jjq",
+            "名字都感觉写出来很奇怪，想了会还是打了拼音，因为是给你的。好了，过。一直在想我到底还要不要发，最后还是发了，你可以视自己情况看吧。",
+            "之前写的太绕来绕去，还是直接就说我想说的吧。首先我来和你发消息不是来问：同学，我们有以后吗？的，我不是需要你，当然我也没有觉得你需要我，但之前需要是什么意思，你真的是在意我这个人，还只是在意你自己的付出？我承认一下我没有考虑过：你认为在我心里重不重要这一点。因为根本来讲，我确实没有完全不在意你过。你说我让你不信任别人，那我对你的信任呢？24 年的事，3 年，我不知道你变了多少，对这些事的感受又变了多少。事情发生不可更改，但我现在可以坦然和你说明白，包括我当时不愿承认的或是你想问的，我对你信任度最高的时候，在你告诉我你们喜欢 w 的时候，那学期。你现在和我说你对我好是因为你对谁都好，对于当时的我的想法，有人会对我好就很珍贵，我就是会想加倍还回去，至于你到底是只对我好还是别的，不重要。你说了 w 的事，我和 w 熟，那我知道 w 是怎么样的人，我才一直和你讲，我去安慰你，甚至把 w 的事都告诉你，那是因为我就最信任你，你除外，我没有把 w 的事和任何人讲，也可以理解为一定的我想回报你吧。你最在意的事，我和你说你闺蜜的事，即使是现在，我也不会否认，因为这确实是事实，当时的原话“JJQ 还喜欢王鹏呢。”我路过她们讲八卦，我听到了就告诉你了，因为这件事和你和 w 有关，我当时会告诉你一切和这有关的，而且我当时只关注这件事，只在意有没有你的名字，对于谁说的我根本不在意，谁说了我都会讲的，什么我要挑拨你们关系？我上次听你讲才想到。以我当时根本就没考虑你闺蜜的事，我也以为你只会在意这件事，不会觉得她怎么样。算了，过了，你不是还问过我说“你说你是一个很能保密的人，为什么还跟我讲别人的秘密？”我肯定是放不下脸面说什么因为你更重要，在意你之类的话吧，我忘了当时说了什么，可能这两件事开始你就觉得我不可信了吧，但是我当时对你还是完全相信的。至于我为什么后面半真半假吧，我想应该从暑假讲，首先我说之前喜欢你那里，我就是觉得喜欢不能定义的那么绝对吧，对我来讲，在小团体里那样，你对我好，我是心存感激，然后我也确实觉得你不一样，说喜欢也不是假话，而且还有，我怕我没这么说你会生气难过，然后我们之后再见很尴尬也不能是朋友了，且当时你在我心中地位见上文。JX 的事，怎么说呢我坦白讲吧，
